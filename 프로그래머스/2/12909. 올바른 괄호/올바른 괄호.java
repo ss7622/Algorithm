@@ -1,47 +1,31 @@
 import java.util.*;
-import java.lang.*;
-
 class Solution {
-    public boolean solution(String s) {
-        Stack<Character> stack = new Stack<>();
-        char[] arr = s.toCharArray();
-        stack.push(arr[0]);
-        for (int i = 1; i < arr.length; i++) {
-            if(!stack.isEmpty()){
-                char c = stack.pop();
-                if(!valid(c,arr[i])){
-                    stack.push(c);
-                    stack.push(arr[i]);
-                }
+    boolean solution(String s) {
+        boolean answer = true;
+
+        char[] x = s.toCharArray();
+        
+        Stack<Character> left = new Stack<>();
+        Stack<Character> right = new Stack<>();
+        
+        for(char a : x){
+            left.push(a);
+        }
+        
+        while(!left.isEmpty()){
+            char now = left.pop();
+            
+            if(now == ')'){
+                right.push(now);
             }
             else{
-                stack.push(arr[i]);
+                if(right.isEmpty()) return false;
+                right.pop();
             }
         }
-        if(stack.isEmpty()){
-            return true;
-        }
-        return false;
-    }
-    public boolean valid(char a, char b) {
-        if(a == '('){
-            if(b != ')') {
-                return false;
-            }
-            return true;
-        }
-        if(a == '['){
-            if(b != ']') {
-                return false;
-            }
-            return true;
-        }
-        if(a == '{'){
-            if(b != '}') {
-                return false;
-            }
-            return true;
-        }
-        return false;
+        
+        if(!right.isEmpty()) return false;
+
+        return true;
     }
 }
