@@ -15,10 +15,6 @@ class Solution {
             }
         }
 
-        for(int i=0;i<color.length;i++){
-            System.out.println("위치 : " + i + " 색깔  :" + color[i]);
-        }
-
         return true;
     }
 
@@ -30,7 +26,6 @@ class Solution {
         }else{
             nowColor = 1;
         }
-        System.out.println("현재 숫자: " + now + " 이전 색깔 : " + beforeColor + " 현재 색깔 : " + nowColor);
         
         for(int i=0;i<graph[now].length;i++){
             if(color[graph[now][i]] == 100){
