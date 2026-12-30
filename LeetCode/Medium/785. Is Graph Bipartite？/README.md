@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 46.9 MB (Beats 19.82%), 시간: 0 ms (Beats 100.00%), 언어: Java
+메모리: 52.7 MB (Beats 8.88%), 시간: 19 ms (Beats 5.99%), 언어: Java
 
 ### 분류
 
@@ -12,6 +12,6 @@ Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Graph Colori
 
 ### 제출 일자
 
-2026년 12월 30일 20:33:29
+2026년 12월 30일 21:31:37
 
 > 출처: LeetCode, https://leetcode.com/
