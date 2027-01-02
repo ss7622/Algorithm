@@ -1,42 +1,52 @@
 import java.util.*;
-import java.lang.*;
 class Solution {
     public int solution(String begin, String target, String[] words) {
-        Set<String> visited = new HashSet<>();
-        Queue<String[]> que = new LinkedList<>();
+        boolean[] visited = new boolean[words.length];
+        Queue<Node> que = new ArrayDeque<>();
         
-        que.add(new String[] {begin, "0"});
-        
+        que.add(new Node(begin, 0));
         while(!que.isEmpty()){
-            String[] now = que.poll();
-            if(now[0].equals(target)){
-                return Integer.parseInt(now[1]);
-            }
+            Node node = que.poll();
+            if(node.getValue().equals(target)) return node.getDepth();
             
             for(int i=0;i<words.length;i++){
-                if(!visited.contains(words[i]) && check(words[i], now[0])){
-                    visited.add(words[i]);
-                    que.add(new String[] {words[i],String.valueOf( Integer.parseInt(now[1]) + 1)});
+                if(!visited[i] && check(words[i], node.getValue())){
+                    visited[i] = true;
+                    que.add(new Node(words[i], node.getDepth() + 1));
                 }
             }
+            
         }
-        
         return 0;
+        
     }
     
     public boolean check(String a, String b){
-        char[] a2 = a.toCharArray();
-        char[] b2 = b.toCharArray();
-        int cnt = 0;
-        for(int i=0;i<a2.length;i++){
-            if(a2[i] == b2[i]){
+        int cnt = 0 ;
+        
+        for(int i = 0; i < a.length();i++){
+            if(a.charAt(i) != b.charAt(i)){
                 cnt++;
             }
+            if(cnt > 1) return false;
         }
-        
-        if(cnt == a2.length-1){
-            return true;
-        }
-        return false;
+        return true;
+    }
+}
+
+class Node{
+    String value;
+    int depth;
+    
+    public Node(String value, int depth){
+        this.value = value;
+        this.depth = depth; 
+    }
+    
+    public String getValue(){
+        return value;
+    }
+    public int getDepth(){
+        return depth;
     }
 }
